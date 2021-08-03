@@ -7,7 +7,8 @@ const Stack = createStackNavigator();
 
 import PresentationScreen from './view/screens/onboarding/PresentationScreen';
 
-export default function App() {
+export default function App({ navigation }) {
+  console.log(navigation);
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="PresentationScreen">
