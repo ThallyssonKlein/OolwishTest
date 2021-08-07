@@ -1,72 +1,31 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { Image } from 'react-native';
 
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import Onboarding from 'react-native-onboarding-swiper';
 
-export type RootStackParamList = {
-  PresentationScreen: undefined;
-  AskHeroScreen: undefined;
-};
+import { useNavigation } from '@react-navigation/native';
 
-type presentationScreenProp = StackNavigationProp<
-  RootStackParamList,
-  'PresentationScreen'
->;
+import { PresentationScreenProps } from '../../../types';
 
-type DotsProps = {
-  selected: boolean;
-};
-
-const Dots = ({ selected }: DotsProps) => {
-  let backgroundColor;
-
-  backgroundColor = selected ? 'rgba(0, 0, 0, 0.8)' : 'rgba(0, 0, 0, 0.3)';
-
-  return (
-    <View
-      style={{
-        width: 6,
-        height: 6,
-        marginHorizontal: 3,
-        backgroundColor,
-      }}
-    />
-  );
-};
-
-const Skip = ({ ...props }) => (
-  <TouchableOpacity style={{ marginHorizontal: 10 }} {...props}>
-    <Text style={{ fontSize: 16 }}>Skip</Text>
-  </TouchableOpacity>
-);
-
-const Next = ({ ...props }) => (
-  <TouchableOpacity style={{ marginHorizontal: 10 }} {...props}>
-    <Text style={{ fontSize: 16 }}>Next</Text>
-  </TouchableOpacity>
-);
-
-const Done = ({ ...props }) => (
-  <TouchableOpacity style={{ marginHorizontal: 10 }} {...props}>
-    <Text style={{ fontSize: 16 }}>Done</Text>
-  </TouchableOpacity>
-);
+import { Next, Done, Skip } from '../../components/onboarding/Buttons';
+import Dots from '../../components/onboarding/Dots';
 
 export default function PresentationScreen() {
-  const navigation = useNavigation<presentationScreenProp>();
+  const navigation = useNavigation<PresentationScreenProps>();
 
-  console.log(navigation);
+  function goToHeroScreen() {
+    navigation.navigate('AskHeroScreen');
+  }
+
   return (
     <Onboarding
       SkipButtonComponent={Skip}
       NextButtonComponent={Next}
       DoneButtonComponent={Done}
       DotComponent={Dots}
-      onSkip={() => navigation.navigate('AskHeroScreen')}
-      onDone={() => navigation.navigate('AskHeroScreen')}
+      onSkip={goToHeroScreen}
+      onDone={goToHeroScreen}
       pages={[
         {
           backgroundColor: '#a6e4d0',
