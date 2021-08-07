@@ -1,5 +1,7 @@
 module.exports = {
   root: true,
   extends: '@react-native-community',
-  rules: {},
+  rules: {
+    ident: ['error', 4]
+  },
 };

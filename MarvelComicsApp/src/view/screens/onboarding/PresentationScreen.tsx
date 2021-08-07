@@ -1,9 +1,24 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import Onboarding from 'react-native-onboarding-swiper';
 
-import { DotsProps } from '../../../types';
+export type RootStackParamList = {
+  PresentationScreen: undefined;
+  AskHeroScreen: undefined;
+};
+
+type presentationScreenProp = StackNavigationProp<
+  RootStackParamList,
+  'PresentationScreen'
+>;
+
+type DotsProps = {
+  selected: boolean;
+};
 
 const Dots = ({ selected }: DotsProps) => {
   let backgroundColor;
@@ -40,45 +55,44 @@ const Done = ({ ...props }) => (
   </TouchableOpacity>
 );
 
-const OnboardingScreen = ({ navigation }) => {
+export default function PresentationScreen() {
+  const navigation = useNavigation<presentationScreenProp>();
+
+  console.log(navigation);
   return (
     <Onboarding
       SkipButtonComponent={Skip}
       NextButtonComponent={Next}
       DoneButtonComponent={Done}
       DotComponent={Dots}
-      onSkip={() => navigation.replace('Login')}
-      onDone={() => navigation.navigate('Login')}
+      onSkip={() => navigation.navigate('AskHeroScreen')}
+      onDone={() => navigation.navigate('AskHeroScreen')}
       pages={[
         {
           backgroundColor: '#a6e4d0',
-          image: <Image source={require('../assets/onboarding-img1.png')} />,
-          title: 'Connect to the World',
-          subtitle: 'A New Way To Connect With The World',
+          image: (
+            <Image source={require('../../../../assets/onboarding-img1.png')} />
+          ),
+          title: 'Wellcome to the Marvel App',
+          subtitle: 'We can show you the comics of your favorite hero',
         },
         {
           backgroundColor: '#fdeb93',
-          image: <Image source={require('../assets/onboarding-img2.png')} />,
-          title: 'Share Your Favorites',
-          subtitle: 'Share Your Thoughts With Similar Kind of People',
+          image: (
+            <Image source={require('../../../../assets/onboarding-img2.png')} />
+          ),
+          title: "It's simple",
+          subtitle: "You only need to type the hero's name",
         },
         {
           backgroundColor: '#e9bcbe',
-          image: <Image source={require('../assets/onboarding-img3.png')} />,
-          title: 'Become The Star',
-          subtitle: 'Let The Spot Light Capture You',
+          image: (
+            <Image source={require('../../../../assets/onboarding-img3.png')} />
+          ),
+          title: 'All comics in your hands',
+          subtitle: "We'll look for the comics of your hero",
         },
       ]}
     />
   );
-};
-
-export default OnboardingScreen;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+}
