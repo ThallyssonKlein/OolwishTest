@@ -10,6 +10,25 @@ export type PresentationScreenProps = StackNavigationProp<
   'PresentationScreen'
 >;
 
+export type AskheroScreenProps = StackNavigationProp<
+  RootStackParamList,
+  'AskHeroScreen'
+>;
+
 export type DotsProps = {
   selected: boolean;
 };
+
+export type Hero = {
+  id: number;
+  name: string;
+  description: string;
+  modifier: string;
+  thumbnail: object;
+  resourceURI: string;
+  comics: Object;
+  series: Object;
+  stories: Object;
+  events: Object;
+  urls: Object;
+}

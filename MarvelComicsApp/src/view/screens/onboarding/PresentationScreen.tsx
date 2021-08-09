@@ -8,8 +8,8 @@ import { useNavigation } from '@react-navigation/native';
 
 import { PresentationScreenProps } from '../../../types';
 
-import { Next, Done, Skip } from '../../components/onboarding/Buttons';
-import Dots from '../../components/onboarding/Dots';
+import { Next, Done, Skip } from '../../components/PresentationScreen/Buttons';
+import Dots from '../../components/PresentationScreen/Dots';
 
 export default function PresentationScreen() {
   const navigation = useNavigation<PresentationScreenProps>();

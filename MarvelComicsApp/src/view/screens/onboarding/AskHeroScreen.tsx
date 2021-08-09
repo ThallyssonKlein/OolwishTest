@@ -1,10 +1,75 @@
-import React from 'react';
-import { View, Text } from 'react-native';
+import React, { useState } from 'react';
+import { Text } from 'react-native';
 
-export default function AskHeroScreen() {
+import { BorderLayout, Top, Center, Bottom } from '../../Layout';
+
+import { saveKeysToStorage } from '../../../storage';
+
+import TextInput from '../../components/common/TextInput';
+import Button from '../../components/common/Button';
+import Alert from '../../components/common/Alert';
+
+import { findCharacterIdByName } from '../../../service/CharacterService';
+
+import HeroNotFoundError from '../../../service/errors/HeroNotFoundError';
+import ApiError from '../../../service/errors/ApiError';
+
+import { AskheroScreenProps } from '../../../types';
+
+export default function AskHeroScreen({ navigation }: AskheroScreenProps) {
+  const [hero, setHero] = useState('');
+
+  async function saveHero() {
+    try {
+      const serviceResponse = await findCharacterIdByName(hero);
+      await saveKeysToStorage([
+        {
+          key: 'heroId',
+          value: serviceResponse.id,
+        },
+        {
+          key: 'hero',
+          value: serviceResponse,
+        },
+      ]);
+      navigation.navigate('Home');
+    } catch (error) {
+      if (error instanceof HeroNotFoundError) {
+        Alert(
+          "Dont' worry, you probably typed correctly but your hero wasn't found on the Marvel's database",
+          'Hero not found :(',
+        );
+      } else if (error instanceof ApiError) {
+        Alert(
+          'Unfortunately we had an error connecting with Marvel',
+          'Marvel is offline :(',
+        );
+      } else {
+        Alert(
+          "Don't worry, we're already working on to fix this",
+          'An unexpected error has occurred',
+        );
+        //a good practice I would put in my apps:
+        //Sentry.captureException(error);
+      }
+    }
+  }
+
   return (
-    <View>
-      <Text>AskHero</Text>
-    </View>
+    <BorderLayout>
+      <Top>
+        <Text>Let us know what are your favorite hero</Text>
+      </Top>
+      <Center>
+        <TextInput
+          placeholder="Type your favorite hero"
+          value={hero}
+          setValue={setHero}
+        />
+      </Center>
+      <Bottom>
+        <Button title="SAVE" onPress={() => saveHero()} />
+      </Bottom>
+    </BorderLayout>
   );
 }
