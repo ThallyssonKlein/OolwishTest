@@ -1,7 +1,7 @@
 import { findCharacterIdByName as repositoryFind } from '../repository/character';
 
-import HeroNotFoundError from './errors/HeroNotFoundError';
-import ApiError from './errors/ApiError';
+import HeroNotFoundError from '../constants/errors/HeroNotFoundError';
+import ApiError from '../constants/errors/ApiError';
 
 import { Hero } from '../types';
 

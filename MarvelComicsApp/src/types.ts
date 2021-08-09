@@ -3,6 +3,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 export type RootStackParamList = {
   PresentationScreen: undefined;
   AskHeroScreen: undefined;
+  Home: undefined;
 };
 
 export type PresentationScreenProps = StackNavigationProp<
@@ -31,4 +32,23 @@ export type Hero = {
   stories: Object;
   events: Object;
   urls: Object;
-}
+};
+
+export type Comic = {
+  id: number;
+  digitalId: number;
+  title: string;
+  issueNumber: number;
+  variantDescription: string;
+  description: string;
+  modifier: string;
+  isbn: string;
+  upc: string;
+  dinamondCode: string;
+  ean: string;
+  lssn: string;
+  format: string;
+  pageCount: number;
+  textObjects: Array<any>;
+  resourceURI: string;
+};

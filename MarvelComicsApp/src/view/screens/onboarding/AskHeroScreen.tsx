@@ -11,12 +11,14 @@ import Alert from '../../components/common/Alert';
 
 import { findCharacterIdByName } from '../../../service/CharacterService';
 
-import HeroNotFoundError from '../../../service/errors/HeroNotFoundError';
-import ApiError from '../../../service/errors/ApiError';
+import HeroNotFoundError from '../../../constants/errors/HeroNotFoundError';
+import ApiError from '../../../constants/errors/ApiError';
 
+import { useNavigation } from '@react-navigation/native';
 import { AskheroScreenProps } from '../../../types';
 
-export default function AskHeroScreen({ navigation }: AskheroScreenProps) {
+export default function AskHeroScreen() {
+  const navigation = useNavigation<AskheroScreenProps>();
   const [hero, setHero] = useState('');
 
   async function saveHero() {
