@@ -46,7 +46,6 @@ export async function saveKeysToStorage(
 
         entries.push({ key, value });
       } catch (error) {
-        console.log('Houve um erro na função saveKeysToStorage');
         throw error;
       }
     }
@@ -60,7 +59,6 @@ export async function saveKeysToStorage(
 
       return { key, value };
     } catch (error) {
-      console.log('Houve um erro na função saveKeysToStorage');
       throw error;
     }
   }

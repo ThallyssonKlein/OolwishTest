@@ -15,8 +15,5 @@ export async function findCharacterComics(
     },
   );
 
-  console.log('apiResponse');
-  console.log(apiResponse);
-
   return apiResponse;
 }

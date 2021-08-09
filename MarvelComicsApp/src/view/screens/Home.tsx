@@ -17,11 +17,7 @@ export default function Home() {
   useEffect(() => {
     (async _ => {
       const heroId = (await loadKeysFromStorage(keys.heroId)) as number;
-      console.log('Carregou a key:');
-      console.log(heroId);
       const serviceResponse = await findCharacterComics(heroId);
-      console.log('Passou do service response');
-      console.log(serviceResponse);
       setComics(mapComics(serviceResponse));
     })();
   });
