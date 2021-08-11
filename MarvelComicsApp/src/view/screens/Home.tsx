@@ -6,7 +6,7 @@ import {
   StatusBar,
   View,
   Text,
-  StyleSheet
+  StyleSheet,
 } from 'react-native';
 
 import { findCharacterComics } from '../../service/ComicsService';
@@ -45,7 +45,15 @@ export default function Home() {
       <FlatList
         columnWrapperStyle={{ flexWrap: 'wrap' }}
         keyExtractor={({ id }) => id + ''}
-        renderItem={({ item }) => <Comic key={item.id} title={item.title} />}
+        renderItem={({ item }) => (
+          <Comic
+            key={item.id}
+            title={item.title}
+            thumbnail={item.thumbnail}
+            issueNumber={item.issueNumber}
+            prices={item.prices}
+          />
+        )}
         data={comicsArray}
         numColumns={2}
       />
@@ -65,7 +73,7 @@ export default function Home() {
           />
         </View>
       </Top>
-      <Center>
+      <Center style={{ alignItems: 'center' }}>
         {comics ? comics : <ActivityIndicator size="large" color="#E23636" />}
       </Center>
     </BorderLayout>
