@@ -1,7 +1,8 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 
-import { BorderLayout, Top, Center, Bottom } from '../../Layout';
+import { BorderLayout, Center, Bottom } from '../../Layout';
 
 import { saveKeysToStorage } from '../../../storage';
 
@@ -16,6 +17,8 @@ import ApiError from '../../../constants/errors/ApiError';
 
 import { useNavigation } from '@react-navigation/native';
 import { AskheroScreenProps } from '../../../types';
+
+import GlobalStyles from '../../components/common/GlobalStyles';
 
 export default function AskHeroScreen() {
   const navigation = useNavigation<AskheroScreenProps>();
@@ -58,11 +61,11 @@ export default function AskHeroScreen() {
   }
 
   return (
-    <BorderLayout>
-      <Top>
-        <Text>Let us know what are your favorite hero</Text>
-      </Top>
+    <BorderLayout style={{ backgroundColor: '#E23636' }}>
       <Center>
+        <Text style={[GlobalStyles.h1, { marginBottom: 20 }]}>
+          Let us know what are your favorite hero
+        </Text>
         <TextInput
           placeholder="Type your favorite hero"
           value={hero}

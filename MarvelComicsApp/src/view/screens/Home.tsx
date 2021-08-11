@@ -24,7 +24,7 @@ export default function Home() {
 
   function mapComics(comics: Array<Comic>) {
     return comics.map(comic => {
-      return <Comic title={comic.title} />;
+      return <Comic key={comic.id} title={comic.title} />;
     });
   }
 

@@ -24,7 +24,7 @@ export default function Button({ title, type, onPress }: Props) {
 
 const styles = StyleSheet.create({
   touchableOpacity: {
-    backgroundColor: 'blue',
+    backgroundColor: '#518CCA',
     padding: 10,
     borderRadius: 50,
     alignItems: 'center',
@@ -38,6 +38,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   textOnNeon: {
-    color: 'blue',
+    color: '#518CCA',
   },
 });

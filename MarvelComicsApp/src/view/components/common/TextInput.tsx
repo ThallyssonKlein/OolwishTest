@@ -22,7 +22,7 @@ export default function TextInput({
   const [isFocused, setIsFocused] = useState(false);
 
   return (
-    <View>
+    <View style={styles.container}>
       <RNTextInput
         style={[styles.textInput, isFocused ? { ...styles.focused } : null]}
         placeholder={placeholder}
@@ -40,13 +40,18 @@ export default function TextInput({
 const styles = StyleSheet.create({
   textInput: {
     borderRadius: 50,
-    backgroundColor: 'blue',
+    backgroundColor: '#518CCA',
     color: 'white',
     paddingHorizontal: 10,
     marginBottom: 10,
+    flex: 1,
   },
   focused: {
     backgroundColor: 'white',
-    color: 'blue',
+    color: '#518CCA',
   },
+  container: {
+    display: 'flex',
+    flexDirection: 'row',
+  }
 });
