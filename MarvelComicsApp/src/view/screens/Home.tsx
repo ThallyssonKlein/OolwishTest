@@ -1,5 +1,13 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { useState, useEffect } from 'react';
-import { Text } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  StatusBar,
+  View,
+  Text,
+  StyleSheet
+} from 'react-native';
 
 import { findCharacterComics } from '../../service/ComicsService';
 
@@ -9,9 +17,19 @@ import { keys } from '../../storage';
 
 import Comic from '../components/home/Comic';
 
-import { BorderLayout, Center } from '../Layout';
+import { BorderLayout, Center, Top } from '../Layout';
+
+import { Comic as ComicType } from '../../types';
+
+import Button from '../components/common/Button';
+
+import GlobalStyles from '../components/common/GlobalStyles';
+
+import { useNavigation } from '@react-navigation/native';
+import { HomeScreenProps } from '../../types';
 
 export default function Home() {
+  const navigation = useNavigation<HomeScreenProps>();
   const [comics, setComics] = useState(null);
 
   useEffect(() => {
@@ -20,17 +38,49 @@ export default function Home() {
       const serviceResponse = await findCharacterComics(heroId);
       setComics(mapComics(serviceResponse));
     })();
-  });
+  }, []);
 
-  function mapComics(comics: Array<Comic>) {
-    return comics.map(comic => {
-      return <Comic key={comic.id} title={comic.title} />;
-    });
+  function mapComics(comicsArray: Array<ComicType>) {
+    return (
+      <FlatList
+        columnWrapperStyle={{ flexWrap: 'wrap' }}
+        keyExtractor={({ id }) => id + ''}
+        renderItem={({ item }) => <Comic key={item.id} title={item.title} />}
+        data={comicsArray}
+        numColumns={2}
+      />
+    );
   }
 
   return (
     <BorderLayout>
-      <Center>{comics ? comics : <Text>Loading your comics...</Text>}</Center>
+      <Top flex={0.4}>
+        <StatusBar backgroundColor="#E23636" />
+        <View style={styles.navbar}>
+          <Text style={[GlobalStyles.h1]}>Comics Explorer</Text>
+          <Button
+            title="Change my hero"
+            width={'25%'}
+            onPress={() => navigation.navigate('AskHeroScreen')}
+          />
+        </View>
+      </Top>
+      <Center>
+        {comics ? comics : <ActivityIndicator size="large" color="#E23636" />}
+      </Center>
     </BorderLayout>
   );
 }
+
+const styles = StyleSheet.create({
+  navbar: {
+    backgroundColor: 'red',
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 10,
+    margin: 0,
+    width: '100%',
+    alignItems: 'center',
+  },
+});

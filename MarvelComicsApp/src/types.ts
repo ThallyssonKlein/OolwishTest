@@ -16,6 +16,8 @@ export type AskheroScreenProps = StackNavigationProp<
   'AskHeroScreen'
 >;
 
+export type HomeScreenProps = StackNavigationProp<RootStackParamList, 'Home'>;
+
 export type DotsProps = {
   selected: boolean;
 };

@@ -13,10 +13,15 @@ type BDProps = {
   style?: ViewStyle;
 };
 
-type ChildProps = BDProps & { style?: ViewStyle };
+type ChildProps = BDProps & {
+  style?: ViewStyle;
+  flex?: number;
+};
 
-export function Bottom({ children }: ChildProps) {
-  return <View style={[commonStyles.container, { flex: 1 }]}>{children}</View>;
+export function Bottom({ children, style }: ChildProps) {
+  return (
+    <View style={[commonStyles.container, style, { flex: 1 }]}>{children}</View>
+  );
 }
 
 export function Center({ children, style }: ChildProps) {
@@ -25,8 +30,12 @@ export function Center({ children, style }: ChildProps) {
   );
 }
 
-export function Top({ children }: ChildProps) {
-  return <View style={[commonStyles.container, { flex: 1 }]}>{children}</View>;
+export function Top({ children, flex }: ChildProps) {
+  return (
+    <View style={[commonStyles.container, { flex: flex ? flex : 1 }]}>
+      {children}
+    </View>
+  );
 }
 
 export function BorderLayout({ children, style }: BDProps) {
@@ -38,9 +47,8 @@ export function BorderLayout({ children, style }: BDProps) {
 const commonStyles = StyleSheet.create({
   container: {
     width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
+    //alignItems: 'center',
+    //justifyContent: 'center',
   },
 });
 

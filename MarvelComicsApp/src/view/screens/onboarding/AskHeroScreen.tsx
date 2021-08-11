@@ -1,8 +1,8 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
-import { Text } from 'react-native';
+import { Text, StatusBar } from 'react-native';
 
-import { BorderLayout, Center, Bottom } from '../../Layout';
+import { BorderLayout, Center, Bottom, Top } from '../../Layout';
 
 import { saveKeysToStorage } from '../../../storage';
 
@@ -60,9 +60,19 @@ export default function AskHeroScreen() {
     }
   }
 
+  function validateAndSaveHero() {
+    if (hero === '') {
+      Alert('You must enter a character name', 'Character name is required');
+    } else {
+      saveHero();
+    }
+  }
+
   return (
     <BorderLayout style={{ backgroundColor: '#E23636' }}>
-      <Center>
+      <StatusBar backgroundColor="#E23636" />
+      <Top />
+      <Center style={{ padding: 50 }}>
         <Text style={[GlobalStyles.h1, { marginBottom: 20 }]}>
           Let us know what are your favorite hero
         </Text>
@@ -72,8 +82,8 @@ export default function AskHeroScreen() {
           setValue={setHero}
         />
       </Center>
-      <Bottom>
-        <Button title="SAVE" onPress={() => saveHero()} />
+      <Bottom style={{ padding: 20 }}>
+        <Button title="SAVE" onPress={() => validateAndSaveHero()} />
       </Bottom>
     </BorderLayout>
   );
