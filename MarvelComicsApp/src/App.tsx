@@ -8,12 +8,13 @@ const Stack = createStackNavigator();
 import PresentationScreen from './view/screens/onboarding/PresentationScreen';
 import AskHeroScreen from './view/screens/onboarding/AskHeroScreen';
 import Home from './view/screens/Home';
+import RedirectScreen from './view/screens/RedirectScreen';
 
 export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="PresentationScreen"
+        initialRouteName={'RedirectScreen'}
         screenOptions={{
           headerShown: false,
         }}>
@@ -23,6 +24,7 @@ export default function App() {
         />
         <Stack.Screen name="AskHeroScreen" component={AskHeroScreen} />
         <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="RedirectScreen" component={RedirectScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

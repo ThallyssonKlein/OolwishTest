@@ -4,6 +4,7 @@ export type RootStackParamList = {
   PresentationScreen: undefined;
   AskHeroScreen: undefined;
   Home: undefined;
+  RedirectScreen: undefined;
 };
 
 export type PresentationScreenProps = StackNavigationProp<
@@ -16,39 +17,29 @@ export type AskheroScreenProps = StackNavigationProp<
   'AskHeroScreen'
 >;
 
+export type RedirectScreenProps = StackNavigationProp<
+  RootStackParamList,
+  'RedirectScreen'
+>;
+
+export type HomeScreenProps = StackNavigationProp<RootStackParamList, 'Home'>;
+
 export type DotsProps = {
   selected: boolean;
 };
 
 export type Hero = {
   id: number;
-  name: string;
-  description: string;
-  modifier: string;
-  thumbnail: object;
-  resourceURI: string;
-  comics: Object;
-  series: Object;
-  stories: Object;
-  events: Object;
-  urls: Object;
+};
+
+type Price = {
+  price: number;
 };
 
 export type Comic = {
   id: number;
-  digitalId: number;
   title: string;
-  issueNumber: number;
-  variantDescription: string;
-  description: string;
-  modifier: string;
-  isbn: string;
-  upc: string;
-  dinamondCode: string;
-  ean: string;
-  lssn: string;
-  format: string;
-  pageCount: number;
-  textObjects: Array<any>;
-  resourceURI: string;
+  thumbnail: object;
+  issueNumber: string;
+  prices: Array<Price>;
 };
