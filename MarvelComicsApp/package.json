@@ -15,6 +15,7 @@
     "@react-navigation/native": "^6.0.1",
     "@react-navigation/stack": "^6.0.1",
     "apisauce": "^2.1.1",
+    "axios-mock-adapter": "^1.19.0",
     "md5": "^2.3.0",
     "react": "17.0.1",
     "react-native": "0.64.1",
@@ -32,32 +33,36 @@
     "react-navigation-stack": "^2.10.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.12.9",
+    "@babel/core": "^7.15.0",
+    "@babel/plugin-transform-modules-commonjs": "^7.15.0",
+    "@babel/preset-env": "^7.15.0",
+    "@babel/preset-react": "^7.14.5",
+    "@babel/preset-typescript": "^7.15.0",
     "@babel/runtime": "^7.12.5",
     "@react-native-community/eslint-config": "^2.0.0",
+    "@testing-library/jest-native": "^4.0.2",
+    "@testing-library/react-hooks": "^7.0.1",
+    "@testing-library/react-native": "^7.2.0",
     "@types/jest": "^27.0.0",
     "@types/react-native": "^0.64.5",
     "@types/react-native-onboarding-swiper": "^1.1.2",
     "@types/react-test-renderer": "^16.9.2",
-    "babel-jest": "^26.6.3",
+    "babel-eslint": "^10.0.1",
+    "babel-jest": "^27.0.6",
+    "babel-preset-react-native": "1.9.0",
     "eslint": "^7.14.0",
     "jest": "^26.6.3",
     "metro-react-native-babel-preset": "^0.64.0",
     "react-test-renderer": "17.0.1",
-    "ts-jest": "^27.0.4",
     "typescript": "^3.8.3"
   },
   "resolutions": {
     "@types/react": "^17"
   },
   "jest": {
-    "preset": "react-native",
+    "preset": "module:metro-react-native-babel-preset",
     "transformIgnorePatterns": [
-      "node_modules/(?!react-native|native-base-shoutem-theme|@shoutem/animation|@shoutem/ui|tcomb-form-native|react-native-onboarding-swiper)"
+      "node_modules/(?!(react-native)/)"
     ]
-  },
-  "moduleDirectories": [
-    "node_modules",
-    "src"
-  ]
+  }
 }
