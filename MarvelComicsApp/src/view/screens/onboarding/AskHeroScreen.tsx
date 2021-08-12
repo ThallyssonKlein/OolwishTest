@@ -20,6 +20,10 @@ import { AskheroScreenProps } from '../../../types';
 
 import GlobalStyles from '../../components/common/GlobalStyles';
 
+import { primaryColor } from '../../../Colors';
+
+import Strings from '../../../Strings';
+
 export default function AskHeroScreen() {
   const navigation = useNavigation<AskheroScreenProps>();
   const [hero, setHero] = useState('');
@@ -41,18 +45,18 @@ export default function AskHeroScreen() {
     } catch (error) {
       if (error instanceof HeroNotFoundError) {
         Alert(
-          "Dont' worry, you probably typed correctly but your hero wasn't found on the Marvel's database",
-          'Hero not found :(',
+          Strings.onboarding.askHeroScreen.saveHero[0].alertDescription,
+          Strings.onboarding.askHeroScreen.saveHero[0].alertTitle,
         );
       } else if (error instanceof ApiError) {
         Alert(
-          'Unfortunately we had an error connecting with Marvel',
-          'Marvel is offline :(',
+          Strings.onboarding.askHeroScreen.saveHero[1].alertDescription,
+          Strings.onboarding.askHeroScreen.saveHero[1].alertTitle,
         );
       } else {
         Alert(
-          "Don't worry, we're already working on to fix this",
-          'An unexpected error has occurred',
+          Strings.onboarding.askHeroScreen.saveHero[2].alertDescription,
+          Strings.onboarding.askHeroScreen.saveHero[2].alertTitle,
         );
         //a good practice I would put in my apps:
         //Sentry.captureException(error);
@@ -62,28 +66,34 @@ export default function AskHeroScreen() {
 
   function validateAndSaveHero() {
     if (hero === '') {
-      Alert('You must enter a character name', 'Character name is required');
+      Alert(
+        Strings.onboarding.askHeroScreen.validateAndSaveHero.alertDescription,
+        Strings.onboarding.askHeroScreen.validateAndSaveHero.alertTitle,
+      );
     } else {
       saveHero();
     }
   }
 
   return (
-    <BorderLayout style={{ backgroundColor: '#E23636' }}>
-      <StatusBar backgroundColor="#E23636" />
+    <BorderLayout style={{ backgroundColor: primaryColor }}>
+      <StatusBar backgroundColor={primaryColor} />
       <Top />
       <Center style={{ padding: 50 }}>
         <Text style={[GlobalStyles.h1, { marginBottom: 20 }]}>
           Let us know what are your favorite hero
         </Text>
         <TextInput
-          placeholder="Type your favorite hero"
+          placeholder={Strings.onboarding.askHeroScreen.textInputPlaceHolder}
           value={hero}
           setValue={setHero}
         />
       </Center>
       <Bottom style={{ padding: 20 }}>
-        <Button title="SAVE" onPress={() => validateAndSaveHero()} />
+        <Button
+          title={Strings.onboarding.askHeroScreen.button}
+          onPress={() => validateAndSaveHero()}
+        />
       </Bottom>
     </BorderLayout>
   );

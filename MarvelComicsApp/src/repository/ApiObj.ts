@@ -1,7 +1,9 @@
 import { create } from 'apisauce';
 
-export const publicKey = '43033bfca362ebaa85ba0cf6bfc4c309';
-const privateKey = 'ec8d18f5e3384194366d5bd72b03aec6fc470eb6';
+import Config from 'react-native-config';
+
+export const publicKey = Config.PUBLIC_KEY;
+const privateKey = Config.PRIVATE_KEY;
 
 import md5 from 'md5';
 

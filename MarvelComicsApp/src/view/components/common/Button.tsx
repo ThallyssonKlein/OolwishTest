@@ -2,45 +2,37 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet, Text } from 'react-native';
 
+import { secondaryColor, white } from '../../../Colors';
+
 type Props = {
   title: string;
-  type?: string;
   onPress: () => void;
   width?: string | number;
 };
 
-export default function Button({ title, type, onPress, width }: Props) {
+export default function Button({ title, onPress, width }: Props) {
   return (
     <TouchableOpacity
       style={[
         styles.touchableOpacity,
-        type ? styles.neonTouchableOpacity : styles.touchableOpacity,
+        styles.touchableOpacity,
         { width: width ? width : '100%' },
       ]}
       onPress={() => onPress()}>
-      <Text style={[styles.text, type ? styles.textOnNeon : styles.text]}>
-        {title}
-      </Text>
+      <Text style={[styles.text, styles.text]}>{title}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   touchableOpacity: {
-    backgroundColor: '#518CCA',
+    backgroundColor: secondaryColor,
     padding: 10,
     borderRadius: 50,
     alignItems: 'center',
-    //height: '100%',
-  },
-  neonTouchableOpacity: {
-    backgroundColor: 'white',
   },
   text: {
-    color: 'white',
+    color: white,
     textAlign: 'center',
-  },
-  textOnNeon: {
-    color: '#518CCA',
   },
 });

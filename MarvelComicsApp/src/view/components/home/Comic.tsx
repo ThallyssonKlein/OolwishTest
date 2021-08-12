@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 
 export default function Comic({ title, thumbnail, issueNumber, prices }) {
-  const cover = thumbnail.path + '/portrait_xlarge.' + thumbnail.extension;
+  const cover = thumbnail.path + '/portrait_small.' + thumbnail.extension;
 
   return (
     <View style={styles.container}>

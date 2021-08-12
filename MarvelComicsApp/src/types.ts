@@ -4,6 +4,7 @@ export type RootStackParamList = {
   PresentationScreen: undefined;
   AskHeroScreen: undefined;
   Home: undefined;
+  RedirectScreen: undefined;
 };
 
 export type PresentationScreenProps = StackNavigationProp<
@@ -14,6 +15,11 @@ export type PresentationScreenProps = StackNavigationProp<
 export type AskheroScreenProps = StackNavigationProp<
   RootStackParamList,
   'AskHeroScreen'
+>;
+
+export type RedirectScreenProps = StackNavigationProp<
+  RootStackParamList,
+  'RedirectScreen'
 >;
 
 export type HomeScreenProps = StackNavigationProp<RootStackParamList, 'Home'>;

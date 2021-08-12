@@ -6,6 +6,8 @@ import {
   KeyboardType,
 } from 'react-native';
 
+import { secondaryColor, white } from '../../../Colors';
+
 type Props = {
   value: string;
   setValue: (value: string) => void;
@@ -26,7 +28,7 @@ export default function TextInput({
       <RNTextInput
         style={[styles.textInput, isFocused ? { ...styles.focused } : null]}
         placeholder={placeholder}
-        placeholderTextColor={isFocused ? 'blue' : 'white'}
+        placeholderTextColor={isFocused ? secondaryColor : white}
         onChangeText={text => setValue(text)}
         value={value}
         onFocus={() => setIsFocused(!isFocused)}
@@ -40,18 +42,18 @@ export default function TextInput({
 const styles = StyleSheet.create({
   textInput: {
     borderRadius: 50,
-    backgroundColor: '#518CCA',
-    color: 'white',
+    backgroundColor: secondaryColor,
+    color: white,
     paddingHorizontal: 10,
     marginBottom: 10,
     flex: 1,
   },
   focused: {
-    backgroundColor: 'white',
-    color: '#518CCA',
+    backgroundColor: white,
+    color: secondaryColor,
   },
   container: {
     display: 'flex',
     flexDirection: 'row',
-  }
+  },
 });

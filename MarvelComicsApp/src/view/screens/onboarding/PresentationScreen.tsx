@@ -13,6 +13,10 @@ import Dots from '../../components/PresentationScreen/Dots';
 
 import TypingText from 'react-native-typical';
 
+import { primaryColor, white } from '../../../Colors';
+
+import Strings from '../../../Strings';
+
 export default function PresentationScreen() {
   const navigation = useNavigation<PresentationScreenProps>();
 
@@ -22,7 +26,7 @@ export default function PresentationScreen() {
 
   return (
     <SafeAreaView style={{ height: '100%' }}>
-      <StatusBar backgroundColor="#E23636" />
+      <StatusBar backgroundColor={primaryColor} />
       <Onboarding
         SkipButtonComponent={Skip}
         NextButtonComponent={Next}
@@ -32,39 +36,42 @@ export default function PresentationScreen() {
         onDone={goToHeroScreen}
         pages={[
           {
-            backgroundColor: '#E23636',
+            backgroundColor: primaryColor,
             image: (
-              <Image
-                source={require('../../../../assets/onboarding-img1.png')}
-              />
+              <Image source={require('../../../assets/onboarding-img1.png')} />
             ),
-            title: 'Wellcome to the Marvel App',
-            subtitle: 'We can show you the comics of your favorite hero',
+            title: Strings.onboarding.presentationScreen.steps[0].title,
+            subtitle:
+              Strings.onboarding.presentationScreen.steps[0].description,
           },
           {
-            backgroundColor: '#E23636',
+            backgroundColor: primaryColor,
             image: (
               <TypingText
-                steps={['Type your hero', 1000, '', 1000]}
+                steps={[
+                  Strings.onboarding.presentationScreen.typingText,
+                  1000,
+                  '',
+                  1000,
+                ]}
                 loop={1000}
                 blinkCursor={true}
                 editDelay={80}
                 deleteDelay={10}
-                style={{ color: 'white', fontSize: 30 }}
+                style={{ color: white, fontSize: 30 }}
               />
             ),
-            title: "It's simple",
-            subtitle: "You only need to type the hero's name",
+            title: Strings.onboarding.presentationScreen.steps[1].title,
+            subtitle: Strings.onboarding.presentationScreen.steps[1].description,
           },
           {
-            backgroundColor: '#E23636',
+            backgroundColor: primaryColor,
             image: (
-              <Image
-                source={require('../../../../assets/onboarding-img3.jpg')}
-              />
+              <Image source={require('../../../assets/onboarding-img3.jpg')} />
             ),
-            title: 'All comics in your hands',
-            subtitle: "We'll look for the comics of your hero",
+            title: Strings.onboarding.presentationScreen.steps[2].title,
+            subtitle:
+              Strings.onboarding.presentationScreen.steps[2].description,
           },
         ]}
       />

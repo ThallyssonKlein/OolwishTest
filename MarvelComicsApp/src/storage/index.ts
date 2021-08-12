@@ -9,6 +9,7 @@ type ObjectEntries = {
 export const keys = {
   hero: 'hero',
   heroId: 'heroId',
+  onboardingDisplayed: 'onboardingDisplayed',
 };
 
 const storage = new Storage({
