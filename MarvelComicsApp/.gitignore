@@ -4,7 +4,6 @@
 
 # Xcode
 #
-build/
 *.pbxuser
 !default.pbxuser
 *.mode1v3
@@ -23,7 +22,6 @@ DerivedData
 
 # Android/IntelliJ
 #
-build/
 .idea
 .gradle
 local.properties
@@ -61,3 +59,12 @@ buck-out/
 # Node locking
 yarn.lock
 package-logk.json
+
+/android/build
+
+/android/app/build/generated/
+/android/app/build/intermediates/
+/android/app/build/reports/
+/android/app/build/tmp/
+/android/app/build/outputs/logs/
+/android/app/build/outputs/sdk-dependencies/
